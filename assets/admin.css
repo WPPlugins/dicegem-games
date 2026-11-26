@@ -1,0 +1,845 @@
+/* DiceGem Games admin pages. Everything is scoped to .dicegem-admin, so no other wp-admin screen changes. */
+.dicegem-admin {
+	--dg-ink: #17123a;
+	--dg-muted: #5a5485;
+	--dg-violet: #5b3df5;
+	--dg-violet-deep: #4329d6;
+	--dg-night: #150f33;
+	--dg-gold: #f2b01e;
+	--dg-line: #dcd8f3;
+	--dg-tint: #f1eeff;
+	--dg-surface: #fff;
+	--dg-danger: #b3261e;
+	max-width: 1080px;
+	color: var(--dg-ink);
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.dicegem-admin [hidden] {
+	display: none !important;
+}
+
+/* Header: the one loud element. Tabs sit on its bottom edge. */
+.dicegem-head {
+	margin-top: 10px;
+	padding: 28px 28px 0;
+	border-radius: 16px;
+	background:
+		radial-gradient(60% 120% at 0% 0%, rgba(91, 61, 245, 0.55), transparent 70%),
+		radial-gradient(40% 90% at 100% 10%, rgba(242, 176, 30, 0.16), transparent 70%),
+		var(--dg-night);
+}
+
+.dicegem-admin .dicegem-head__title {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	color: #fff;
+	font-size: 28px;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.dicegem-head__title svg {
+	flex: none;
+	width: 34px;
+	height: 34px;
+	filter: drop-shadow(0 0 8px rgba(242, 176, 30, 0.6));
+}
+
+.dicegem-head__lead {
+	margin: 8px 0 0;
+	max-width: 60ch;
+	color: #cfc9f5;
+	font-size: 15px;
+}
+
+.dicegem-tabs {
+	display: flex;
+	gap: 4px;
+	margin-top: 24px;
+	overflow-x: auto;
+	white-space: nowrap;
+}
+
+.dicegem-admin .dicegem-tabs a {
+	padding: 11px 18px;
+	border-radius: 10px 10px 0 0;
+	color: #cfc9f5;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.15s, color 0.15s;
+}
+
+.dicegem-admin .dicegem-tabs a:hover {
+	background: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+
+.dicegem-admin .dicegem-tabs a[aria-current="page"] {
+	background: #f0f0f1;
+	color: var(--dg-ink);
+}
+
+.dicegem-admin .dicegem-tabs a:focus-visible {
+	outline: 2px solid var(--dg-gold);
+	outline-offset: -4px;
+	box-shadow: none;
+}
+
+/* Panels */
+.dicegem-panels {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+	gap: 20px;
+	margin-top: 20px;
+}
+
+.dicegem-panel {
+	box-sizing: border-box;
+	min-width: 0;
+	margin-top: 20px;
+	padding: 24px;
+	border: 1px solid var(--dg-line);
+	border-radius: 14px;
+	background: var(--dg-surface);
+}
+
+.dicegem-panels > .dicegem-panel {
+	margin-top: 0;
+}
+
+.dicegem-panel--feature {
+	border-color: transparent;
+	background: var(--dg-tint);
+}
+
+.dicegem-admin .dicegem-panel h2 {
+	margin: 0 0 6px;
+	color: var(--dg-ink);
+	font-size: 19px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+
+.dicegem-admin .dicegem-panel p {
+	margin: 0 0 16px;
+	max-width: 62ch;
+	color: var(--dg-muted);
+	font-size: 14px;
+}
+
+.dicegem-admin .dicegem-panel p code {
+	padding: 1px 5px;
+	border-radius: 4px;
+	background: rgba(91, 61, 245, 0.1);
+	color: var(--dg-ink);
+	overflow-wrap: anywhere;
+}
+
+.dicegem-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 12px;
+}
+
+/* Shortcode snippets */
+.dicegem-snippet {
+	margin-bottom: 14px;
+}
+
+.dicegem-snippet__label {
+	display: block;
+	margin-bottom: 4px;
+	font-weight: 600;
+}
+
+.dicegem-code {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 6px 6px 14px;
+	border-radius: 10px;
+	background: var(--dg-night);
+}
+
+.dicegem-admin .dicegem-code code {
+	flex: 1;
+	min-width: 0;
+	padding: 0;
+	overflow-x: auto;
+	background: none;
+	color: #fff;
+	font-size: 13px;
+	white-space: nowrap;
+}
+
+/* Buttons: primary, ghost, danger; every one with hover, focus, pressed and busy states. */
+.dicegem-admin .dicegem-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	box-sizing: border-box;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 20px;
+	border: 1.5px solid transparent;
+	border-radius: 10px;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.dicegem-admin .dicegem-button:active {
+	transform: translateY(1px);
+}
+
+.dicegem-admin .dicegem-button:focus-visible {
+	outline: 2px solid var(--dg-violet);
+	outline-offset: 2px;
+	box-shadow: none;
+}
+
+.dicegem-admin .dicegem-button--primary {
+	background: var(--dg-violet);
+	color: #fff;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 18px -8px rgba(91, 61, 245, 0.8);
+}
+
+.dicegem-admin .dicegem-button--primary:hover {
+	background: var(--dg-violet-deep);
+	color: #fff;
+}
+
+.dicegem-admin .dicegem-button--ghost {
+	border-color: var(--dg-line);
+	background: var(--dg-surface);
+	color: var(--dg-ink);
+}
+
+.dicegem-admin .dicegem-button--ghost:hover {
+	border-color: var(--dg-violet);
+	color: var(--dg-violet-deep);
+}
+
+.dicegem-admin .dicegem-button--danger {
+	border-color: currentColor;
+	background: transparent;
+	color: var(--dg-danger);
+}
+
+.dicegem-admin .dicegem-button--danger:hover {
+	border-color: var(--dg-danger);
+	background: var(--dg-danger);
+	color: #fff;
+}
+
+.dicegem-admin .dicegem-button--copy {
+	min-height: 32px;
+	padding: 0 12px;
+	border-color: rgba(255, 255, 255, 0.3);
+	background: rgba(255, 255, 255, 0.08);
+	color: #fff;
+	font-size: 13px;
+}
+
+.dicegem-admin .dicegem-button--copy:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+.dicegem-admin .dicegem-button--copy:focus-visible {
+	outline-color: var(--dg-gold);
+}
+
+.dicegem-admin .dicegem-button[disabled] {
+	opacity: 0.75;
+	cursor: progress;
+	transform: none;
+}
+
+.dicegem-admin .dicegem-button[disabled]::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	border: 2px solid currentColor;
+	border-right-color: transparent;
+	border-radius: 50%;
+	animation: dicegem-spin 0.7s linear infinite;
+}
+
+@keyframes dicegem-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+/* Game pages: numbers and import progress */
+/* Flex, not grid: the cells of a short last row grow to fill it. */
+.dicegem-stats {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1px;
+	margin: 0 0 18px;
+	overflow: hidden;
+	border: 1px solid var(--dg-line);
+	border-radius: 12px;
+	background: var(--dg-line);
+}
+
+.dicegem-stats div {
+	flex: 1 1 128px;
+	padding: 10px 14px;
+	background: var(--dg-surface);
+}
+
+.dicegem-stats dt {
+	color: var(--dg-muted);
+	font-size: 12px;
+}
+
+.dicegem-stats dd {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 700;
+	overflow-wrap: anywhere;
+}
+
+.dicegem-admin progress {
+	flex-basis: 100%;
+	width: 100%;
+	height: 10px;
+	overflow: hidden;
+	border: 0;
+	border-radius: 99px;
+	background: #ddd8f7;
+	appearance: none;
+}
+
+.dicegem-admin progress::-webkit-progress-bar {
+	background: #ddd8f7;
+}
+
+.dicegem-admin progress::-webkit-progress-value {
+	border-radius: 99px;
+	background: var(--dg-violet);
+	transition: width 0.3s;
+}
+
+.dicegem-admin progress::-moz-progress-bar {
+	border-radius: 99px;
+	background: var(--dg-violet);
+}
+
+.dicegem-admin .dicegem-import__status {
+	flex-basis: 100%;
+	min-height: 1.5em;
+	margin: 0;
+	color: var(--dg-ink);
+	font-weight: 600;
+}
+
+.dicegem-admin .dicegem-foot {
+	margin: 16px 2px 0;
+	color: var(--dg-muted);
+}
+
+/* Small button and the on/off switch */
+.dicegem-admin .dicegem-button--small {
+	min-height: 34px;
+	padding: 0 12px;
+	font-size: 13px;
+}
+
+.dicegem-admin .dicegem-switch {
+	position: relative;
+	flex: none;
+	width: 42px;
+	height: 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 99px;
+	background: #b9b4d6;
+	cursor: pointer;
+	transition: background-color 0.15s;
+}
+
+.dicegem-admin .dicegem-switch::after {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 1px 3px rgba(21, 15, 51, 0.35);
+	transition: transform 0.15s;
+}
+
+.dicegem-admin .dicegem-switch:checked,
+.dicegem-admin .dicegem-switch[aria-checked="true"] {
+	background: var(--dg-violet);
+}
+
+.dicegem-admin .dicegem-switch:checked::after,
+.dicegem-admin .dicegem-switch[aria-checked="true"]::after {
+	transform: translateX(18px);
+}
+
+.dicegem-admin .dicegem-switch:focus-visible {
+	outline: 2px solid var(--dg-violet);
+	outline-offset: 2px;
+}
+
+.dicegem-admin .dicegem-switch[disabled] {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* Games tab: search, category chips, the list */
+.dicegem-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin-top: 20px;
+}
+
+.dicegem-admin .dicegem-search {
+	flex: 1 1 220px;
+	box-sizing: border-box;
+	max-width: 320px;
+	min-height: 44px;
+	margin: 0;
+	padding: 0 14px;
+	border: 1.5px solid var(--dg-line);
+	border-radius: 10px;
+	background: var(--dg-surface);
+	color: var(--dg-ink);
+	font-size: 14px;
+}
+
+.dicegem-admin .dicegem-search:focus {
+	border-color: var(--dg-violet);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 3px rgba(91, 61, 245, 0.25);
+}
+
+.dicegem-chips {
+	display: flex;
+	flex: 1 1 320px;
+	gap: 6px;
+	min-width: 0;
+	padding: 3px;
+	overflow-x: auto;
+}
+
+.dicegem-admin .dicegem-chip {
+	flex: none;
+	min-height: 36px;
+	padding: 0 14px;
+	border: 1.5px solid var(--dg-line);
+	border-radius: 99px;
+	background: var(--dg-surface);
+	color: var(--dg-ink);
+	font-family: inherit;
+	font-size: 13px;
+	font-weight: 600;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.dicegem-admin .dicegem-chip:hover {
+	border-color: var(--dg-violet);
+}
+
+.dicegem-admin .dicegem-chip[aria-pressed="true"] {
+	border-color: var(--dg-ink);
+	background: var(--dg-ink);
+	color: #fff;
+}
+
+.dicegem-admin .dicegem-chip:focus-visible {
+	outline: 2px solid var(--dg-violet);
+	outline-offset: 2px;
+}
+
+.dicegem-listhead {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	min-height: 32px;
+	margin: 16px 2px 10px;
+}
+
+.dicegem-admin .dicegem-listhead p {
+	margin: 0;
+	color: var(--dg-muted);
+}
+
+.dicegem-admin #dicegem-count {
+	color: var(--dg-ink);
+	font-weight: 700;
+}
+
+.dicegem-bulk {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px 10px;
+	font-weight: 600;
+}
+
+.dicegem-bulk progress {
+	flex-basis: 220px;
+}
+
+.dicegem-admin #dicegem-bulk-status {
+	margin: 0 2px 8px;
+	min-height: 0;
+}
+
+.dicegem-games {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+	gap: 16px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dicegem-games li {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	margin: 0;
+	overflow: hidden;
+	border: 1px solid var(--dg-line);
+	border-radius: 12px;
+	background: var(--dg-surface);
+}
+
+.dicegem-admin .dicegem-games__cover {
+	position: relative;
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: var(--dg-night);
+	cursor: pointer;
+}
+
+.dicegem-games__cover .dicegem-card__cover {
+	display: flex;
+	transition: opacity 0.15s;
+}
+
+/* Play badge: always there (touch screens have no hover), stronger on hover and focus. */
+.dicegem-games__cover::after {
+	content: "";
+	position: absolute;
+	right: 8px;
+	bottom: 8px;
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	background: var(--dg-violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 22px no-repeat;
+	box-shadow: 0 2px 8px rgba(21, 15, 51, 0.5);
+	transition: transform 0.15s;
+}
+
+.dicegem-games__cover:hover .dicegem-card__cover,
+.dicegem-games__cover:focus-visible .dicegem-card__cover {
+	opacity: 0.8;
+}
+
+.dicegem-games__cover:hover::after,
+.dicegem-games__cover:focus-visible::after {
+	transform: scale(1.15);
+}
+
+.dicegem-admin .dicegem-games__cover:focus-visible {
+	outline: 3px solid var(--dg-gold);
+	outline-offset: -3px;
+}
+
+.dicegem-games__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 10px 12px 0;
+	overflow-wrap: anywhere;
+}
+
+.dicegem-games__body strong {
+	line-height: 1.25;
+}
+
+.dicegem-games__body span {
+	color: var(--dg-muted);
+	font-size: 12px;
+}
+
+.dicegem-games__tools {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 12px 12px;
+}
+
+.dicegem-games__page {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.dicegem-admin .dicegem-hint {
+	margin: 16px 2px;
+	color: var(--dg-muted);
+}
+
+/* Preview dialog */
+.dicegem-preview {
+	box-sizing: border-box;
+	width: min(960px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+	padding: 0 16px 16px;
+	border: 0;
+	border-radius: 16px;
+	background: var(--dg-night);
+	color: #fff;
+}
+
+.dicegem-preview::backdrop {
+	background: rgba(21, 15, 51, 0.75);
+}
+
+.dicegem-preview__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 0;
+}
+
+.dicegem-preview__title {
+	font-size: 16px;
+}
+
+.dicegem-preview .dicegem-note {
+	color: #cfc9f5;
+}
+
+@media (max-width: 782px) {
+	.dicegem-admin .dicegem-search {
+		max-width: none;
+	}
+
+	.dicegem-admin .dicegem-chip,
+	.dicegem-admin .dicegem-button--small {
+		min-height: 44px;
+	}
+
+	.dicegem-admin .dicegem-switch {
+		width: 52px;
+		height: 30px;
+	}
+
+	.dicegem-admin .dicegem-switch::after {
+		width: 24px;
+		height: 24px;
+	}
+
+	.dicegem-admin .dicegem-switch:checked::after,
+	.dicegem-admin .dicegem-switch[aria-checked="true"]::after {
+		transform: translateX(22px);
+	}
+
+	.dicegem-games {
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		gap: 12px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dicegem-admin .dicegem-switch,
+	.dicegem-admin .dicegem-switch::after,
+	.dicegem-admin .dicegem-chip,
+	.dicegem-games__cover::after,
+	.dicegem-games__cover .dicegem-card__cover {
+		transition: none;
+	}
+}
+
+/* Settings rows: label and help on the left, the control on the right. The switch is a real checkbox. */
+.dicegem-admin input.dicegem-switch {
+	appearance: none;
+	min-width: 0;
+	box-shadow: none;
+}
+
+.dicegem-admin input.dicegem-switch::before {
+	content: none;
+}
+
+.dicegem-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px 20px;
+	padding: 14px 0;
+	border-top: 1px solid var(--dg-line);
+}
+
+.dicegem-panel h2 + .dicegem-row {
+	border-top: 0;
+	padding-top: 6px;
+}
+
+.dicegem-row:last-child {
+	padding-bottom: 0;
+}
+
+.dicegem-row--stack {
+	flex-direction: column;
+	align-items: stretch;
+}
+
+.dicegem-row__text {
+	min-width: 0;
+}
+
+.dicegem-row label {
+	font-weight: 600;
+}
+
+.dicegem-admin .dicegem-row p {
+	margin: 2px 0 0;
+	font-size: 13px;
+}
+
+.dicegem-admin .dicegem-row select,
+.dicegem-admin .dicegem-row input[type="text"] {
+	box-sizing: border-box;
+	min-height: 40px;
+	margin: 0;
+	border: 1.5px solid var(--dg-line);
+	border-radius: 10px;
+	color: var(--dg-ink);
+}
+
+.dicegem-admin .dicegem-row input[type="text"] {
+	flex: 1 1 140px;
+	width: 100%;
+	max-width: 320px;
+	padding: 0 12px;
+}
+
+.dicegem-admin .dicegem-row--stack > input[type="text"] {
+	flex: none;
+}
+
+.dicegem-admin .dicegem-row select:focus,
+.dicegem-admin .dicegem-row input[type="text"]:focus {
+	border-color: var(--dg-violet);
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 3px rgba(91, 61, 245, 0.25);
+}
+
+.dicegem-address {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+
+.dicegem-admin .dicegem-address code {
+	padding: 2px 6px;
+	border-radius: 4px;
+	background: rgba(91, 61, 245, 0.1);
+	color: var(--dg-ink);
+	overflow-wrap: anywhere;
+}
+
+.dicegem-admin .dicegem-savebar {
+	margin: 20px 0 0;
+}
+
+.dicegem-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* Start tab: pages waiting in the trash */
+.dicegem-trash {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 16px;
+	margin: 0 0 18px;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: #fff6dd;
+}
+
+.dicegem-admin .dicegem-trash p {
+	margin: 0;
+	color: var(--dg-ink);
+}
+
+@media (max-width: 782px) {
+	.dicegem-head {
+		padding: 20px 16px 0;
+	}
+
+	.dicegem-admin .dicegem-head__title {
+		font-size: 23px;
+	}
+
+	.dicegem-panel {
+		padding: 18px 16px;
+	}
+
+	.dicegem-admin .dicegem-button--copy {
+		min-height: 44px;
+	}
+
+	.dicegem-admin .dicegem-actions .dicegem-button {
+		flex: 1 1 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dicegem-admin .dicegem-button,
+	.dicegem-admin .dicegem-tabs a,
+	.dicegem-admin progress::-webkit-progress-value {
+		transition: none;
+	}
+
+	.dicegem-admin .dicegem-button[disabled]::before {
+		animation-duration: 2s;
+	}
+}
